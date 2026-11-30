@@ -2,7 +2,7 @@
 
 This repository is a template for a **point & click adventure** built with **Pixi’VN**, **NQTR**, and **React**. These instructions are intentionally general and can be used as they are; developers may adapt them to their game whenever useful.
 
-Compared with a classic visual novel template, this one adds navigation screens based on the point & click approach: the player explores maps, locations, and rooms, interacts with clickable elements (locations, activities, commitments, characters), and the narrative (labels and dialogue) is triggered by those interactions. Time, routines, and navigation are handled by **NQTR**
+Compared with a classic visual novel template, this one adds navigation screens based on the point & click approach: the player explores maps, locations, and rooms, interacts with clickable elements (locations, activities, commitments, characters), and the narrative (labels and dialogue) is triggered by those interactions. Time, routines, and navigation are handled by **NQTR**.
 
 ## Engine
 
@@ -91,6 +91,8 @@ Skills are reference tools, not required repository dependencies; their availabi
 ## Distribution
 
 The game is a **Tauri**-only desktop/mobile app (see `src-tauri/`). See the [Tauri documentation](https://tauri.app/) for instructions on building and publishing the project
+
+`vite.config.ts` builds `pixi.js`, `@drincs/pixi-vn`, `tone` and `motion` as their own entry chunks (`build.rollupOptions.input`, `preserveEntrySignatures: "strict"`) so that, where possible, mods can import the game's very copy and extend the game. This template has no mods page of its own: keep those libraries in `dependencies` and never move them to `manualChunks`, whose chunks export only minified names.
 
 Releases are built by `.github/workflows/desktop.yml` (Windows, macOS, Linux) and `.github/workflows/mobile.yml` (Android, iOS). Both start when a tag matching `v*` is pushed. To generate a release, create and push a tag (for example `git tag v1.0.0 && git push origin v1.0.0`); the workflows build the game with `tauri-action`/the Tauri CLI and attach the bundles to the GitHub release with that tag.
 
