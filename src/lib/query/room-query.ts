@@ -43,14 +43,18 @@ export function useQueryRoom(id?: string) {
             const routineBackground = room.routine.find((c) => c.background)?.background;
 
             const backgroundSource = routineBackground || room.background;
-            let background = backgroundSource ? await normalizePixiElement(backgroundSource, gameProps) : undefined;
+            let background = backgroundSource
+                ? await normalizePixiElement(backgroundSource, gameProps)
+                : undefined;
             if (typeof background === "string") {
                 const sprite = new ImageSprite({}, background);
                 await sprite.load();
                 background = sprite;
             }
 
-            const icon = room.background ? await normalizePixiElement(room.background, gameProps) : undefined;
+            const icon = room.background
+                ? await normalizePixiElement(room.background, gameProps)
+                : undefined;
 
             const activitiesIcons = await loadIcons(room.activities);
             const routineIcons = await loadIcons(routine);
