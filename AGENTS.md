@@ -60,10 +60,10 @@ The `.vscode/` directory contains formatting settings, recommended extensions, t
 - If `pixi.js` is used directly and is not yet a direct dependency of the project, add it to `package.json` first, before writing code that imports it.
 - For UI design, polish, and motion, use the **`pixi-vn-ui`** skill (how UI layers sit on top of the Pixi’VN canvas) together with the **Emil Kowalski** skills (`emil-design-eng` and its animation skills) and **`impeccable`** (layout, typography, color, UX review, accessibility) when they are available.
 - NQTR elements (locations, activities, commitments, and similar) can be given a visual representation in the navigation screens through two distinct fields:
-  - `sprite`: the **PixiJS** element (for example a `Sprite` created with `pixi.js`, or a function returning it) or directly the **alias of the asset** to display. Use it for images coming from media.
-  - `icon`: a **React** element (or a function returning one). Use it for UI made of React components rather than media.
-  - `TimeSlotsImage` (`src/models/TimeSlotsImage.ts`): a model that picks the image according to the current NQTR time slot (morning, afternoon, evening, night). It is built with an object holding one asset alias per time slot, or with a single alias used for all of them (`new TimeSlotsImage({ morning, afternoon, evening, night })` or `new TimeSlotsImage("alias")`). Its `src` getter returns the alias for the current slot, read from `timeTracker`. It is accepted wherever an image is expected, such as `sprite`, `background`, and activity images, so use it for visuals that change during the day (for example room backgrounds, see `src/content/rooms.tsx`).
-  - Choose the field according to the rules above: media drawings go in `sprite`, everything else goes in `icon`. The accepted types are defined in `src/models/ui-elements.ts` and `src/nqtr.d.ts`.
+    - `sprite`: the **PixiJS** element (for example a `Sprite` created with `pixi.js`, or a function returning it) or directly the **alias of the asset** to display. Use it for images coming from media.
+    - `icon`: a **React** element (or a function returning one). Use it for UI made of React components rather than media.
+    - `TimeSlotsImage` (`src/models/TimeSlotsImage.ts`): a model that picks the image according to the current NQTR time slot (morning, afternoon, evening, night). It is built with an object holding one asset alias per time slot, or with a single alias used for all of them (`new TimeSlotsImage({ morning, afternoon, evening, night })` or `new TimeSlotsImage("alias")`). Its `src` getter returns the alias for the current slot, read from `timeTracker`. It is accepted wherever an image is expected, such as `sprite`, `background`, and activity images, so use it for visuals that change during the day (for example room backgrounds, see `src/content/rooms.tsx`).
+    - Choose the field according to the rules above: media drawings go in `sprite`, everything else goes in `icon`. The accepted types are defined in `src/models/ui-elements.ts` and `src/nqtr.d.ts`.
 
 ## Verification and tools
 
@@ -89,7 +89,7 @@ To build a distribution locally, or simply to test a packaged build, use the `ro
 
 Settings has a **DLC & Mods** page (`src/components/menus/settings/menus/mods.tsx`, data in `src/lib/query/mods-query.ts`). It is shown only when `mods.isAvailable()` from `@drincs/roves-api/mods` is true (the Roves desktop player, never the web or mobile): official DLC first, always on, then mods with an on/off switch. Choices are saved by the player and apply at the next launch, so the page offers a restart through `relaunch()`. For making DLC and mods, see the `roves-mods` skill and https://roves.pixi-vn.com/docs/integrations/mods-dlc.
 
-`vite.config.ts` builds `pixi.js`, `@drincs/pixi-vn`, `tone` and `motion` as their own entry chunks (`build.rollupOptions.input`, `preserveEntrySignatures: "strict"`) so mods and DLC import the game's very copy: keep those libraries in `dependencies` and never move them to `manualChunks`, whose chunks export only minified names.
+`vite.config.ts` builds `pixi.js`, `@drincs/pixi-vn`, `tone` and `animejs` as their own entry chunks (`build.rollupOptions.input`, `preserveEntrySignatures: "strict"`) so mods and DLC import the game's very copy: keep those libraries in `dependencies` and never move them to `manualChunks`, whose chunks export only minified names.
 
 Releases are built by `.github/workflows/release.yml` (desktop, desktop + Steam, and mobile). To generate a release, create and push a tag matching `v*` (for example `git tag v1.0.0 && git push origin v1.0.0`). The workflow builds the game and attaches the bundles to the GitHub release with that tag.
 
