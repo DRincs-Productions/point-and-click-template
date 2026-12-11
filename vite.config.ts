@@ -1,5 +1,4 @@
 import { AssetPack } from "@assetpack/core";
-import animeEditor from "@animatorkit/editor/vite";
 import { vitePluginNqtr } from "@drincs/nqtr/vite";
 import { vitePluginInk } from "@drincs/pixi-vn-ink/vite";
 import type { AssetsManifest } from "@drincs/pixi-vn/pixi.js";
@@ -26,7 +25,7 @@ const CACHED_EXTERNAL_HOSTNAMES: string[] = ["raw.githubusercontent.com"];
 const host = process.env.TAURI_DEV_HOST;
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(async ({ command, isPreview, mode }) => ({
     plugins: [
         assetpackPlugin(),
         checker({
@@ -36,7 +35,9 @@ export default defineConfig(({ mode }) => ({
         }),
         mode !== "production" && devtools(),
         // Anime.js editor (https://animejs.com/editor): loaded only by `vite dev`, never in builds.
-        mode !== "production" && animeEditor(),
+        command === "serve" &&
+            !isPreview &&
+            (await import("@animatorkit/editor/vite")).default(),
         tanstackRouter({ target: "react", autoCodeSplitting: true }),
         react(),
         tailwindcss(),
