@@ -25,8 +25,8 @@ Application code lives in `src/`.
 - `src/content/`: TypeScript modules that define and register game content and elements, such as characters, labels/scenes, and related logic. Follow the registration flow configured in `vite.config.ts` and the Pixi’VN plugin files.
 - `src/content/labels/`: TypeScript labels (scenes). Writing the story in Ink (`ink/`) is always preferable; use TypeScript labels only when a scene needs purely TypeScript logic or complex animations that Ink cannot express well.
 - `src/content/ink/`: TypeScript extensions that connect Ink to the game code.
-    - `hashtag-commands.ts`: registers custom `# command` tags (`HashtagCommands.add`). When the narration needs to run TS/JS logic, add a command here and call it from Ink with a tag (e.g. `# navigate <route>`, `# unlock achievement <id>`). Each command has a handler and a zod `validation` that defines the accepted syntax. It is also the place to centralize animations or effects that are always used the same way, so they are defined once, controlled from a single point, and triggered directly from Ink.
-    - `text-replaces.ts`: registers replacements for `[placeholder]` text in Ink (`TextReplaces.add`). The placeholder is replaced by a value computed from logic or tied to a variable (e.g. a character ID becomes the character's current name). Use `type: "after-translation"` to replace after translation, and `i18nInterpolation: true` to also work inside i18n strings.
+  - `hashtag-commands.ts`: registers custom `# command` tags (`HashtagCommands.add`). When the narration needs to run TS/JS logic, add a command here and call it from Ink with a tag (e.g. `# navigate <route>`, `# unlock achievement <id>`). Each command has a handler and a zod `validation` that defines the accepted syntax. It is also the place to centralize animations or effects that are always used the same way, so they are defined once, controlled from a single point, and triggered directly from Ink.
+  - `text-replaces.ts`: registers replacements for `[placeholder]` text in Ink (`TextReplaces.add`). The placeholder is replaced by a value computed from logic or tied to a variable (e.g. a character ID becomes the character's current name). Use `type: "after-translation"` to replace after translation, and `i18nInterpolation: true` to also work inside i18n strings.
 - `ink/`: Ink source files (`.ink`) containing the story, dialogue, and narrative flow. This is the preferred place to write game narration.
 - `public/ink-json/`: the compiled JSON output (`*.gen.json`) of the Ink files in `ink/`. Generated, do not edit by hand; read it to verify what the system actually understood from the Ink sources.
 - `src/content/quests/`: quests of the game. It is recommended to create one file for each quest.
@@ -67,16 +67,20 @@ The `.vscode/` directory contains formatting settings, recommended extensions, t
 - If `pixi.js` is used directly and is not yet a direct dependency of the project, add it to `package.json` first, before writing code that imports it.
 - For UI design, polish, and motion, use the **`pixi-vn-ui`** skill (how UI layers sit on top of the Pixi’VN canvas) together with the **Emil Kowalski** skills (`emil-design-eng` and its animation skills) and **`impeccable`** (layout, typography, color, UX review, accessibility) when they are available.
 - NQTR elements (locations, activities, commitments, and similar) can be given a visual representation in the navigation screens through two distinct fields:
-    - `sprite`: the **PixiJS** element (for example a `Sprite` created with `pixi.js`, or a function returning it) or directly the **alias of the asset** to display. Use it for images coming from media.
-    - `icon`: a **React** element (or a function returning one). Use it for UI made of React components rather than media.
-    - `TimeSlotsImage` (`src/models/TimeSlotsImage.ts`): a model that picks the image according to the current NQTR time slot (morning, afternoon, evening, night). It is built with an object holding one asset alias per time slot, or with a single alias used for all of them (`new TimeSlotsImage({ morning, afternoon, evening, night })` or `new TimeSlotsImage("alias")`). Its `src` getter returns the alias for the current slot, read from `timeTracker`. It is accepted wherever an image is expected, such as `sprite`, `background`, and activity images, so use it for visuals that change during the day (for example room backgrounds, see `src/content/rooms.tsx`).
-    - Choose the field according to the rules above: media drawings go in `sprite`, everything else goes in `icon`. The accepted types are defined in `src/models/ui-elements.ts` and `src/nqtr.d.ts`.
+  - `sprite`: the **PixiJS** element (for example a `Sprite` created with `pixi.js`, or a function returning it) or directly the **alias of the asset** to display. Use it for images coming from media.
+  - `icon`: a **React** element (or a function returning one). Use it for UI made of React components rather than media.
+  - `TimeSlotsImage` (`src/models/TimeSlotsImage.ts`): a model that picks the image according to the current NQTR time slot (morning, afternoon, evening, night). It is built with an object holding one asset alias per time slot, or with a single alias used for all of them (`new TimeSlotsImage({ morning, afternoon, evening, night })` or `new TimeSlotsImage("alias")`). Its `src` getter returns the alias for the current slot, read from `timeTracker`. It is accepted wherever an image is expected, such as `sprite`, `background`, and activity images, so use it for visuals that change during the day (for example room backgrounds, see `src/content/rooms.tsx`).
+  - Choose the field according to the rules above: media drawings go in `sprite`, everything else goes in `icon`. The accepted types are defined in `src/models/ui-elements.ts` and `src/nqtr.d.ts`.
 
 ## Verification and tools
 
 Available scripts are defined in `package.json`. This template includes commands for development, builds, linting, and formatting/type checks; review the scripts before using them and choose those relevant to the change.
 
 When available, use the **Chrome DevTools MCP server** to run or inspect the game in a browser, check console errors, and verify visible behavior. If it is unavailable, use the project’s local commands and clearly state any checks that could not be performed.
+
+### Anime.js editor
+
+`vite dev` loads the [Anime.js editor](https://animejs.com/editor) (`@animatorkit/editor`), so in the browser the game runs inside an iframe. The editor lists only animations with a literal `id`, such as `canvas.animate("james", { x: 300, id: "james x" })`; read `node_modules/@animatorkit/editor/docs/agents.md` before writing animations for it. Keep `optimizeDeps.include: ["animejs"]` in `vite.config.ts`, and never modify the installed package (its license forbids it).
 
 ## Recommended skills
 
@@ -94,7 +98,7 @@ The game is intended to be distributed through **Roves**. See the [Roves documen
 
 To build a distribution locally, or simply to test a packaged build, use the `roves` CLI (`@drincs/roves-cli`) if it is installed (check with `roves --help`): build the web game first with the build script in `package.json`, then package the output with `roves`. Refer to the `roves` skill for the commands and options (desktop, Steam, Android, iOS, icons); to play-test or debug a packaged build, use the `roves-playtest` and `roves-diagnostics` skills.
 
-Settings has a **DLC & Mods** page (`src/components/menus/settings/menus/mods.tsx`, data in `src/lib/query/mods-query.ts`). It is shown only when `mods.isAvailable()` from `@drincs/roves-api/mods` is true (the Roves desktop player, never the web or mobile): official DLC first, always on, then mods with an on/off switch. Choices are saved by the player and apply at the next launch, so the page offers a restart through `relaunch()`. For making DLC and mods, see the `roves-mods` skill and https://roves.pixi-vn.com/docs/integrations/mods-dlc.
+Settings has a **DLC & Mods** page (`src/components/menus/settings/menus/mods.tsx`, data in `src/lib/query/mods-query.ts`). It is shown only when `mods.isAvailable()` from `@drincs/roves-api/mods` is true (the Roves desktop player, never the web or mobile): official DLC first, always on, then mods with an on/off switch. Choices are saved by the player and apply at the next launch, so the page offers a restart through `relaunch()`. For making DLC and mods, see the `roves-mods` skill and <https://roves.pixi-vn.com/docs/integrations/mods-dlc>.
 
 `vite.config.ts` builds `pixi.js`, `@drincs/pixi-vn`, `tone` and `animejs` as their own entry chunks (`build.rollupOptions.input`, `preserveEntrySignatures: "strict"`) so mods and DLC import the game's very copy: keep those libraries in `dependencies` and never move them to `manualChunks`, whose chunks export only minified names.
 
