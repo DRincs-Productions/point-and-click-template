@@ -78,6 +78,10 @@ Available scripts are defined in `package.json`. This template includes commands
 
 When available, use the **Chrome DevTools MCP server** to run or inspect the game in a browser, check console errors, and verify visible behavior. If it is unavailable, use the project’s local commands and clearly state any checks that could not be performed.
 
+### Anime.js editor
+
+`vite dev` loads the [Anime.js editor](https://animejs.com/editor) (`@animatorkit/editor`), so in the browser the game runs inside an iframe. The editor lists only animations with a literal `id`, such as `canvas.animate("james", { x: 300, id: "james x" })`; read `node_modules/@animatorkit/editor/docs/agents.md` before writing animations for it. Keep `optimizeDeps.include: ["animejs"]` in `vite.config.ts`, and never modify the installed package (its license forbids it).
+
 ## Recommended skills
 
 Using the **NQTR skills** is strongly recommended, since the game relies on NQTR for maps, locations, rooms, activities, commitments, routines, and time. Choose the NQTR skill relevant to the area being changed, together with the Pixi’VN skills.
@@ -96,7 +100,7 @@ To build a distribution locally, or simply to test a packaged build, use the `ro
 
 Settings has a **DLC & Mods** page (`src/components/menus/settings/menus/mods.tsx`, data in `src/lib/query/mods-query.ts`). It is shown only when `mods.isAvailable()` from `@drincs/roves-api/mods` is true (the Roves desktop player, never the web or mobile): official DLC first, always on, then mods with an on/off switch. Choices are saved by the player and apply at the next launch, so the page offers a restart through `relaunch()`. For making DLC and mods, see the `roves-mods` skill and <https://roves.pixi-vn.com/docs/integrations/mods-dlc>.
 
-`vite.config.ts` builds `pixi.js`, `@drincs/pixi-vn`, `tone` and `motion` as their own entry chunks (`build.rollupOptions.input`, `preserveEntrySignatures: "strict"`) so mods and DLC import the game's very copy: keep those libraries in `dependencies` and never move them to `manualChunks`, whose chunks export only minified names.
+`vite.config.ts` builds `pixi.js`, `@drincs/pixi-vn`, `tone` and `animejs` as their own entry chunks (`build.rollupOptions.input`, `preserveEntrySignatures: "strict"`) so mods and DLC import the game's very copy: keep those libraries in `dependencies` and never move them to `manualChunks`, whose chunks export only minified names.
 
 Releases are built by `.github/workflows/release.yml` (desktop, desktop + Steam, and mobile). To generate a release, create and push a tag matching `v*` (for example `git tag v1.0.0 && git push origin v1.0.0`). The workflow builds the game and attaches the bundles to the GitHub release with that tag.
 
