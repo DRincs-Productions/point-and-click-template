@@ -65,6 +65,7 @@ export default defineConfig(
                 typeFilePath: "./src/nqtr.keys.gen.ts",
             }),
             vitePluginInk({
+                animatorKit: true,
                 inkGlob: "./ink/**/*.ink",
                 inkJsonOutputPattern: "./public/ink-json/[path][name].gen.json",
                 inkJsonManifestPath: "./src/assets/ink-manifest.gen.json",
