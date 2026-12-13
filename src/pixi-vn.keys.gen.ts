@@ -13,13 +13,20 @@ declare module "@drincs/pixi-vn/narration" {
         "nap_1_hour": never;
         "sleep": never;
         "nap": never;
-        "start": never;
-        "order_product": never;
-        "talk_alice_sleep_result": never;
-        "talk_alice_sleep": never;
-        "talk_alice": never;
         "alice_talk_menu": never;
+        "alice_talk_menu_|_c-0": never;
+        "alice_talk_menu_|_c-1": never;
+        "order_product": never;
+        "start": never;
         "take_product": never;
+        "talk_alice": never;
+        "talk_alice_|_talk_alice0": never;
+        "talk_alice_|_talk_alice1": never;
+        "talk_alice_|_talk_alice2": never;
+        "talk_alice_|_talk_alice3": never;
+        "talk_alice_sleep": never;
+        "talk_alice_sleep_|_c-0": never;
+        "talk_alice_sleep_|_c-1": never;
     }
 }
 declare module "@drincs/pixi-vn/canvas" {
@@ -78,8 +85,8 @@ declare module "@drincs/pixi-vn/canvas" {
 }
 export const characterIds = ["mc","alice"] as const;
 export const characterIdsEnum = {"mc":"mc","alice":"alice"} as const;
-export const labelIds = ["sleep_1_hour","nap_1_hour","sleep","nap","start","order_product","talk_alice_sleep_result","talk_alice_sleep","talk_alice","alice_talk_menu","take_product"] as const;
-export const labelIdsEnum = {"sleep_1_hour":"sleep_1_hour","nap_1_hour":"nap_1_hour","sleep":"sleep","nap":"nap","start":"start","order_product":"order_product","talk_alice_sleep_result":"talk_alice_sleep_result","talk_alice_sleep":"talk_alice_sleep","talk_alice":"talk_alice","alice_talk_menu":"alice_talk_menu","take_product":"take_product"} as const;
+export const labelIds = ["sleep_1_hour","nap_1_hour","sleep","nap","alice_talk_menu","alice_talk_menu_|_c-0","alice_talk_menu_|_c-1","order_product","start","take_product","talk_alice","talk_alice_|_talk_alice0","talk_alice_|_talk_alice1","talk_alice_|_talk_alice2","talk_alice_|_talk_alice3","talk_alice_sleep","talk_alice_sleep_|_c-0","talk_alice_sleep_|_c-1"] as const;
+export const labelIdsEnum = {"sleep_1_hour":"sleep_1_hour","nap_1_hour":"nap_1_hour","sleep":"sleep","nap":"nap","alice_talk_menu":"alice_talk_menu","alice_talk_menu_|_c-0":"alice_talk_menu_|_c-0","alice_talk_menu_|_c-1":"alice_talk_menu_|_c-1","order_product":"order_product","start":"start","take_product":"take_product","talk_alice":"talk_alice","talk_alice_|_talk_alice0":"talk_alice_|_talk_alice0","talk_alice_|_talk_alice1":"talk_alice_|_talk_alice1","talk_alice_|_talk_alice2":"talk_alice_|_talk_alice2","talk_alice_|_talk_alice3":"talk_alice_|_talk_alice3","talk_alice_sleep":"talk_alice_sleep","talk_alice_sleep_|_c-0":"talk_alice_sleep_|_c-0","talk_alice_sleep_|_c-1":"talk_alice_sleep_|_c-1"} as const;
 export const bundleIds = ["audio","images","main_map","nightcity_map","mc_room","alice_room","ann_room","bathroom","lounge","terrace","gym_room","alice"] as const;
 export const bundleIdsEnum = {"audio":"audio","images":"images","main_map":"main_map","nightcity_map":"nightcity_map","mc_room":"mc_room","alice_room":"alice_room","ann_room":"ann_room","bathroom":"bathroom","lounge":"lounge","terrace":"terrace","gym_room":"gym_room","alice":"alice"} as const;
 export const assetAliasIds = ["audio_garden-ambience","garden-ambience","images_main-menu","main-menu","map-0","map-1","map-2","map-3","icon_location_home","icon_location_gym","map-nightcity","location_myroom-0","location_myroom-1","location_myroom-2","location_myroom-3","location_aliceroom-0","location_aliceroom-1","location_aliceroom-2","location_aliceroom-3","location_annroom-0","location_annroom-1","location_annroom-2","location_annroom-3","location_bathroom","location_lounge-0","location_lounge-1","location_lounge-2","location_lounge-3","location_terrace-0","location_terrace-1","location_terrace-2","location_terrace-3","location_gym","alice_terrace0A","alice_terrace0At","alice_roomsleep0A"] as const;
