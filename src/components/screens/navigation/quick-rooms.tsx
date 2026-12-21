@@ -11,6 +11,7 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useRoomHotkey } from "@/lib/hooks/hotkeys-hooks";
 import { useQueryCurrentRoomId, useQueryQuickRooms, useQueryRoom } from "@/lib/query/room-query";
+import { getPixiJSAsset } from "@/lib/utils/assets-utility";
 import { cn } from "@/lib/utils";
 import type TimeSlotsImage from "@/models/TimeSlotsImage";
 import { useMemo, type ComponentProps } from "react";
@@ -52,7 +53,10 @@ function RoomButton({ roomId, index }: { roomId: string; index: number }) {
                     {characters.length <= 3 &&
                         characters.map((character) => (
                             <Avatar key={character.id} size="sm">
-                                <AvatarImage src={character.icon} alt={character.name} />
+                                <AvatarImage
+                                    src={character.icon && getPixiJSAsset(character.icon)}
+                                    alt={character.name}
+                                />
                                 <AvatarFallback>{character.name.slice(0, 1)}</AvatarFallback>
                             </Avatar>
                         ))}
@@ -60,7 +64,10 @@ function RoomButton({ roomId, index }: { roomId: string; index: number }) {
                         <>
                             {characters.slice(0, 2).map((character) => (
                                 <Avatar key={character.id} size="sm">
-                                    <AvatarImage src={character.icon} alt={character.name} />
+                                    <AvatarImage
+                                        src={character.icon && getPixiJSAsset(character.icon)}
+                                        alt={character.name}
+                                    />
                                     <AvatarFallback>{character.name.slice(0, 1)}</AvatarFallback>
                                 </Avatar>
                             ))}
