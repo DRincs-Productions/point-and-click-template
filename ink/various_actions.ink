@@ -9,7 +9,7 @@ mc: Here's R****, for $1. Just the thing for me.
 === talk_alice_sleep ===
 # lazyload assets alice_roomsleep0A
 
-# show image background alice_roomsleep0A
+# show image background source alice_roomsleep0A
 alice: zZz zZz ...
 
 + Try waking up
@@ -20,7 +20,7 @@ alice: zZz zZz ...
 	-> DONE
 
 === talk_alice ===
-# show image background alice_terrace0At
+# show image background source alice_terrace0At
 { aliceQuest_currentStageIndex:
 - 0: 	-> talk_alice0
 - 1: 	-> talk_alice1
@@ -54,7 +54,7 @@ alice: Thank you, I can finally read something new.
 -> DONE
 
 === alice_talk_menu ===
-# show image background alice_terrace0At
+# show image background source alice_terrace0At
 alice: Hi, what do you want to talk about?<> # continue
 + {aliceQuest_started} [About the book]
 	-> talk_alice
