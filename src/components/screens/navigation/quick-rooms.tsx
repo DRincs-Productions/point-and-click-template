@@ -10,20 +10,35 @@ import { Image } from "@/components/ui/image";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useRoomHotkey } from "@/lib/hooks/hotkeys-hooks";
-import { useQueryCurrentRoomId, useQueryQuickRooms, useQueryRoom } from "@/lib/query/room-query";
-import { getPixiJSAsset } from "@/lib/utils/assets-utility";
+import {
+    useQueryCurrentRoom,
+    useQueryCurrentRoomId,
+    useQueryQuickRooms,
+} from "@/lib/query/room-query";
 import { cn } from "@/lib/utils";
+import { getPixiJSAsset } from "@/lib/utils/assets-utility";
+import { navigationImageAlias } from "@/lib/utils/navigation-assets";
 import type TimeSlotsImage from "@/models/TimeSlotsImage";
-import { useMemo, type ComponentProps } from "react";
+import type { RoomInterface } from "@drincs/nqtr";
+import type { ComponentProps } from "react";
 
 export function Rooms() {
     const { data: rooms = [] } = useQueryQuickRooms();
+    const { data: currentRoomId } = useQueryCurrentRoomId();
+    const { data, isPlaceholderData } = useQueryCurrentRoom();
+    const imagesReady = !isPlaceholderData && !!currentRoomId && data?.room?.id === currentRoomId;
 
     return (
         <ScrollArea className="w-full">
             <div className="flex flex-row items-end justify-start gap-0.5">
                 {rooms.map((room, index) => (
-                    <RoomButton key={`room-${room.id}`} roomId={room.id} index={index} />
+                    <RoomButton
+                        key={room.id}
+                        room={room}
+                        index={index}
+                        selected={currentRoomId === room.id}
+                        imagesReady={imagesReady}
+                    />
                 ))}
             </div>
             <ScrollBar orientation="horizontal" />
@@ -31,13 +46,18 @@ export function Rooms() {
     );
 }
 
-function RoomButton({ roomId, index }: { roomId: string; index: number }) {
-    const { data } = useQueryRoom(roomId);
-    const { data: currentRoomId } = useQueryCurrentRoomId();
-    const { room, icon } = data || {};
-    const { disabled, name, characters } = room || {};
-    const selected = useMemo(() => currentRoomId === roomId, [currentRoomId, roomId]);
-
+function RoomButton({
+    room,
+    index,
+    selected,
+    imagesReady,
+}: {
+    room: RoomInterface;
+    index: number;
+    selected: boolean;
+    imagesReady: boolean;
+}) {
+    const { id: roomId, disabled, name, characters } = room;
     const { navigateHere } = useRoomHotkey(roomId, index, disabled, selected);
 
     return (
@@ -46,9 +66,9 @@ function RoomButton({ roomId, index }: { roomId: string; index: number }) {
             selected={selected}
             onClick={navigateHere}
             ariaLabel={name || ""}
-            image={icon}
+            image={imagesReady ? navigationImageAlias(room.background) : undefined}
         >
-            {characters && (
+            {imagesReady && characters && (
                 <AvatarGroup className="absolute right-0 bottom-0">
                     {characters.length <= 3 &&
                         characters.map((character) => (
